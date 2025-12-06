@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nghi húi</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="audio/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="scene1" class="scene active">
+            <h1>Meow... Có kiện hàng bí mật! 📦</h1>
+            <p class="subtitle">Được gửi từ anh Bảy Gao...</p>
+            <div class="box-container" onclick="nextScene(2)">
+                <div class="box">
+                    <div class="box-lid"></div>
+                </div>
+                <div class="click-hint">Chọt vào hộp để mở nha</div>
+            </div>
+        </div>
+
+                <div id="scene2" class="scene">
+            <div class="cat-avatar">😽</div>
+            <h1>Hé lô, xin xác nhận danh tính!</h1>
+            <p>Người nhận có phải là <strong>Mèo Béo</strong> đyvc hông dợ?</p>
+            <div class="button-group">
+                <button class="btn yes-btn" onclick="nextScene('game')">Đúng là tui! (Meow)</button>
+                <button class="btn no-btn" id="noBtn" onclick="alert('Hong phải thì đi ra cho người ta nhận quà nha! 😾')">Hong phải</button>
+            </div>
+        </div>
+
+        <div id="scenegame" class="scene">
+            <h1>😼 Nhiệm vụ đặc biệt!</h1>
+            <p style="margin-bottom: 10px">Mèo Béo muốn ăn bánh kem thì phải tập thể dục tí nha.</p>
+            <p class="subtitle">Hãy bắt đủ <strong>5 con chuột</strong> đang chạy loạn xạ!</p>
+            
+            <h2 id="score-board" style="color: #ff6b6b; font-family: 'Mali';">Điểm: 0/5</h2>
+            
+            <div id="game-area">
+                <div id="mouse" onclick="catchMouse()">🐭</div>
+            </div>
+        </div>
+
+        <div id="scene3" class="scene">
+            <h1>🎉 Many happy returns! 🎉</h1>
+            <div class="message-card">
+                <p>Gửi <strong>em Nghi</strong>,</p>
+                <br>
+                <p>Chúc em tuổi mới luôn vui vẻ, hay ăn chóng lớn.</p>
+                <p>Sẽ tìm được lí do thức khuya lành mạnh và luôn giữ nụ cười trên môi nhé!</p>
+                <p>Anh Bảo, xin chúc cho mọi nguyện vọng của em sẽ dần đến với em theo những cách thú vị và trọn vẹn nhất!</p>
+                <br>
+                <p class="signature">- Từ người hẹn ăn lẩu chay -</p>
+            </div>
+            <button class="btn yes-btn" onclick="nextScene(4)">Xem quà tiếp theo 🎁</button>
+        </div>
+
+        <div id="scene4" class="scene">
+            <h1>🎂 Make a Wish! 🎂</h1>
+            <p style="font-weight: 600;">Nhắm mắt lại, ước một điều và chọt vào nến để thổi nhé!</p>
+            
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="cake">
+                    <div class="icing"></div>
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="wish-message" class="hidden-message">
+                ✨ Điều ước  ngày 06/12/2025 đã gửi tới<br>vũ trụ Mèo! ✨ <br><br>
+                Happy Birthday Nghi húi! 💖
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

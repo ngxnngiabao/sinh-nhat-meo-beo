@@ -1,0 +1,299 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #ffe6e6;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    color: #555;
+    user-select: none;
+}
+
+h1 {
+    font-family: 'Mali', cursive;
+    color: #ff7096;
+    margin-bottom: 20px;
+    font-size: 2em;
+    font-weight: 700;
+    line-height: 1.3;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+p {
+    font-size: 1.1em;
+    color: #666;
+}
+
+.subtitle {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8) translateY(20px);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+}
+
+.box-container {
+    cursor: pointer;
+    margin-top: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.box {
+    width: 120px;
+    height: 120px;
+    background: #ffadad;
+    position: relative;
+    margin: 0 auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border: 4px solid #fff;
+}
+
+.box-lid {
+    width: 130px;
+    height: 35px;
+    background: #ff6b6b;
+    position: absolute;
+    top: -15px;
+    left: -9px;
+    border-radius: 10px;
+    border: 4px solid #fff;
+}
+
+.click-hint {
+    margin-top: 20px;
+    font-size: 1em;
+    color: #ff8fa3;
+    font-family: 'Mali', cursive;
+    font-weight: 600;
+}
+
+.button-group {
+    margin-top: 30px;
+}
+
+.cat-avatar {
+    font-size: 100px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+    animation: shake 3s infinite;
+}
+
+.btn {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin: 10px;
+    font-family: 'Mali', cursive;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+    outline: none;
+    border: 3px solid #fff;
+}
+
+.yes-btn {
+    background-color: #a0c4ff;
+    color: white;
+    box-shadow: 0 6px #749bc2;
+}
+
+.yes-btn:active {
+    box-shadow: 0 0 #749bc2;
+    transform: translateY(6px);
+}
+
+.no-btn {
+    background-color: #ffc6ff;
+    color: white;
+    box-shadow: 0 6px #c792c7;
+}
+
+.no-btn:active {
+    box-shadow: 0 0 #c792c7;
+    transform: translateY(6px);
+}
+
+.message-card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(255, 173, 173, 0.3);
+    line-height: 1.8;
+    margin-bottom: 25px;
+    border: 4px dashed #ffd6a5;
+    max-width: 100%;
+    position: relative;
+}
+
+.message-card::before, .message-card::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 20px solid #ffd6a5;
+}
+
+.message-card::before { left: 20px; transform: rotate(-10deg); }
+.message-card::after { right: 20px; transform: rotate(10deg); }
+
+.signature {
+    margin-top: 15px;
+    font-weight: 800;
+    color: #ffadad;
+    font-family: 'Mali', cursive;
+}
+
+.cake-container {
+    cursor: pointer;
+    margin-top: 100px;
+    position: relative;
+}
+
+.cake {
+    width: 160px;
+    height: 100px;
+    background: #ffd6a5;
+    border-radius: 15px 15px 0 0;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: inset -10px 0 rgba(0,0,0,0.05);
+}
+
+.icing {
+    width: 100%;
+    height: 35px;
+    background: #ffadad;
+    border-radius: 15px 15px 25px 25px;
+    position: relative;
+}
+
+.icing::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ffadad;
+    border-radius: 50%;
+    bottom: -10px;
+    left: 10px;
+    box-shadow: 30px 0 #ffadad, 60px 0 #ffadad, 90px 0 #ffadad, 120px 0 #ffadad;
+}
+
+.candle {
+    width: 14px;
+    height: 45px;
+    background: repeating-linear-gradient(45deg, #a0c4ff, #a0c4ff 5px, #fff 5px, #fff 10px);
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 4px;
+}
+
+.flame {
+    width: 18px;
+    height: 28px;
+    background: #fdffb6;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px #ffea00;
+    animation: flicker 0.5s infinite alternate;
+}
+
+.flame.out { display: none; }
+
+.hidden-message {
+    margin-top: 30px;
+    font-weight: 700;
+    color: #ff6b6b;
+    opacity: 0;
+    transition: opacity 1s;
+    font-size: 1.3em;
+    font-family: 'Mali', cursive;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes flicker {
+    from { opacity: 1; transform: translateX(-50%) scale(1); }
+    to { opacity: 0.8; transform: translateX(-50%) scale(0.9); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+#game-area {
+    width: 100%;
+    height: 300px;
+    background-color: #fff5f5;
+    border: 3px dashed #ffb7b2;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    cursor: crosshair;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+
+#mouse {
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transition: all 0.3s ease-out;
+    cursor: pointer;
+    user-select: none;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+}
+
+#mouse:active {
+    transform: scale(0.8);
+}
